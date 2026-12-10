@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  background-color: #080512;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(109, 40, 217, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(13, 148, 136, 0.24) 0%, transparent 46%),
+    radial-gradient(circle at 50% 92%, rgba(88, 28, 135, 0.25) 0%, transparent 52%),
+    linear-gradient(180deg, #090514 0%, #0b1420 52%, #080614 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* کارت شیشه‌ای استاندارد با ترکیب بنفش عمیق و فیروزه‌ای مات */
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(23, 14, 46, 0.76) 0%,
+    rgba(11, 31, 38, 0.68) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 16px 40px -12px rgba(3, 2, 12, 0.75),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+/* کارت شیشه‌ای VIP با هاله طلایی نئونی */
+.glass-card-gold {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 22, 62, 0.84) 0%,
+    rgba(16, 35, 42, 0.75) 60%,
+    rgba(46, 33, 14, 0.55) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 209, 102, 0.34);
+  box-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.8),
+    0 0 28px -8px rgba(255, 209, 102, 0.22),
+    inset 0 1px 0 0 rgba(255, 223, 140, 0.2);
+}
+
+/* کارت شیشه‌ای سایان/فیروزه‌ای درخشان */
+.glass-card-cyan {
+  background: linear-gradient(
+    145deg,
+    rgba(11, 36, 46, 0.84) 0%,
+    rgba(22, 14, 46, 0.78) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  box-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.8),
+    0 0 28px -8px rgba(0, 240, 255, 0.2),
+    inset 0 1px 0 0 rgba(130, 248, 255, 0.16);
+}
+
+/* دکمه نئونی طلایی لوکس */
+.btn-neon-gold {
+  background: linear-gradient(135deg, #ffd166 0%, #f59e0b 55%, #d97706 100%);
+  color: #0d0818;
+  box-shadow:
+    0 6px 24px -4px rgba(245, 158, 11, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-neon-gold:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 30px -4px rgba(255, 209, 102, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.btn-neon-gold:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* دکمه نئونی سایان الکتریک */
+.btn-neon-cyan {
+  background: linear-gradient(135deg, #00f0ff 0%, #06b6d4 55%, #0d9488 100%);
+  color: #041318;
+  box-shadow:
+    0 6px 24px -4px rgba(0, 240, 255, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-neon-cyan:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 30px -4px rgba(0, 240, 255, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.btn-neon-cyan:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* انیمیشن فوق‌روان ورود تب‌ها */
+@keyframes tabEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-tab-enter {
+  animation: tabEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-enter {
+  animation: modalEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* نوار اسکرول ظریف */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(9, 5, 20, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
